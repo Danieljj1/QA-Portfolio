@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Overpass:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-bg: #fbfbfb;
+        --color-surface: #ffffff;
+        --color-text: #1c1c1c;
+        --color-text-mid: #555555;
+        --color-text-muted: #888888;
+        --color-accent: #dc3545;
+        --color-border: #e8e4e4;
+        --color-tag-bg: #f4f0f0;
+
+        --font-serif: "Newsreader", Georgia, serif;
+        --font-sans: "Overpass", system-ui, sans-serif;
+
+        --radius: 10px;
+        --max-width: 1080px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.6;
+        border-top: 3px solid var(--color-accent);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* ===== NAV ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 18px 0;
+        transition:
+          background 0.4s,
+          backdrop-filter 0.4s;
+      }
+
+      header.scrolled {
+        background: rgba(251, 251, 251, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-name {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--color-accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+        font-weight: 400;
+        color: var(--color-text-muted);
+        letter-spacing: 0.02em;
+        transition: color 0.25s;
+      }
+
+      .nav-links a:hover {
+        color: var(--color-text);
+      }
+
+      /* ===== INTRO ===== */
+      .intro {
+        padding: 180px 0 120px;
+      }
+
+      .intro-text {
+        max-width: 680px;
+      }
+
+      .intro-text h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.15s forwards;
+      }
+
+      .intro-text h1 em {
+        font-style: italic;
+      }
+
+      .intro-bio {
+        font-size: 1.05rem;
+        color: var(--color-text-mid);
+        line-height: 1.75;
+        max-width: 520px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.35s forwards;
+      }
+
+      .intro-links {
+        display: flex;
+        gap: 24px;
+        margin-top: 32px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.5s forwards;
+      }
+
+      .intro-links a {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.25s;
+      }
+
+      .intro-links a:hover {
+        color: var(--color-text);
+      }
+
+      .intro-links svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0.5;
+      }
+
+      /* ===== WORK ===== */
+      .work {
+        padding-bottom: 120px;
+      }
+
+      .work-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--color-text-muted);
+        margin-bottom: 48px;
+      }
+
+      .work-list {
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+      }
+
+      .work-item {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .work-item:nth-child(even) {
+        grid-template-columns: 1fr 1.4fr;
+      }
+
+      .work-item:nth-child(even) .work-thumb {
+        order: 2;
+      }
+
+      .work-item:nth-child(even) .work-detail {
+        order: 1;
+        padding-top: 20px;
+      }
+
+      .work-thumb {
+        aspect-ratio: 3 / 2;
+        border-radius: var(--radius);
+        overflow: hidden;
+        position: relative;
+        background: var(--color-tag-bg);
+        transition: transform 0.4s ease;
+      }
+
+      .work-item:nth-child(1) .work-thumb {
+        background: linear-gradient(135deg, #eae6e6, #dad4d4);
+      }
+      .work-item:nth-child(2) .work-thumb {
+        background: linear-gradient(135deg, #e6e6ea, #d2d2da);
+      }
+      .work-item:nth-child(3) .work-thumb {
+        background: linear-gradient(135deg, #e8e4e4, #d6cece);
+      }
+      .work-item:nth-child(4) .work-thumb {
+        background: linear-gradient(135deg, #e4e4e8, #d0d0d8);
+      }
+
+      .work-item:hover .work-thumb {
+        transform: scale(1.015);
+      }
+
+      .work-detail {
+        padding-top: 8px;
+      }
+
+      .work-year {
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-muted);
+        margin-bottom: 12px;
+      }
+
+      .work-title {
+        font-family: var(--font-serif);
+        font-size: 1.55rem;
+        font-weight: 400;
+        line-height: 1.3;
+        margin-bottom: 12px;
+      }
+
+      .work-desc {
+        font-size: 0.92rem;
+        color: var(--color-text-mid);
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .work-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .work-tag {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        background: var(--color-tag-bg);
+        border-radius: 100px;
+        color: var(--color-text-muted);
+        letter-spacing: 0.02em;
+      }
+
+      .work-link {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--color-accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: gap 0.25s;
+      }
+
+      .work-link:hover {
+        gap: 9px;
+      }
+
+      .work-link svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* ===== ABOUT ===== */
+      .about {
+        padding: 100px 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .about-inner {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+
+      .about-photo {
+        aspect-ratio: 1;
+        border-radius: var(--radius);
+        background: linear-gradient(145deg, #e0dcd6, #ccc6bb);
+        position: relative;
+      }
+
+      .about-body h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.6rem, 2.8vw, 2rem);
+        font-weight: 400;
+        line-height: 1.35;
+        margin-bottom: 24px;
+      }
+
+      .about-body p {
+        font-size: 0.95rem;
+        color: var(--color-text-mid);
+        line-height: 1.8;
+        margin-bottom: 16px;
+        max-width: 540px;
+      }
+
+      .about-details {
+        margin-top: 36px;
+        display: flex;
+        gap: 56px;
+      }
+
+      .about-detail-group h4 {
+        font-size: 0.7rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-muted);
+        margin-bottom: 8px;
+      }
+
+      .about-detail-group p {
+        font-size: 0.9rem;
+        color: var(--color-text);
+        margin-bottom: 0;
+        line-height: 1.6;
+      }
+
+      /* ===== CONTACT ===== */
+      .contact {
+        padding: 80px 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .contact-inner {
+        max-width: 540px;
+      }
+
+      .contact h2 {
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+
+      .contact p {
+        font-size: 0.95rem;
+        color: var(--color-text-mid);
+        line-height: 1.75;
+        margin-bottom: 28px;
+      }
+
+      .contact-email {
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        color: var(--color-accent);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.25s;
+        padding-bottom: 2px;
+      }
+
+      .contact-email:hover {
+        border-color: var(--color-accent);
+      }
+
+      .contact-elsewhere {
+        margin-top: 40px;
+        display: flex;
+        gap: 24px;
+      }
+
+      .contact-elsewhere a {
+        font-size: 0.82rem;
+        color: var(--color-text-muted);
+        transition: color 0.25s;
+      }
+
+      .contact-elsewhere a:hover {
+        color: var(--color-text);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        padding: 32px 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      footer p {
+        font-size: 0.78rem;
+        color: var(--color-text-muted);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 800px) {
+        .intro {
+          padding: 140px 0 80px;
+        }
+
+        .work-item,
+        .work-item:nth-child(even) {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .work-item:nth-child(even) .work-thumb {
+          order: 0;
+        }
+        .work-item:nth-child(even) .work-detail {
+          order: 0;
+          padding-top: 0;
+        }
+
+        .about-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .about-photo {
+          max-width: 200px;
+        }
+        .about-details {
+          flex-direction: column;
+          gap: 24px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 20px;
+        }
+        .intro-links {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .contact-elsewhere {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <header id="header">
+      <div class="container">
+        <nav>
+          <a href="#" class="nav-name">Daniel Harris-Jordan</a>
+          <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <div class="container">
+        <div class="intro-text">
+          <h1>
+            Hi, I am a new grad <br /><em>QA Tester</em> with a passion for
+            solving problems and growing with innovative teams and brands.
+          </h1>
+          <p class="intro-bio">
+            Currently located in western Pennsylvania, I do both the making and
+            the testing. I like finding the things that slip through the cracks
+            before anyone else does. I test manually and methodically, and I'm
+            looking for a team where I can grow and learn as a tester and
+            developer.
+          </p>
+          <div class="intro-links">
+            <a href="mailto:danieljjh2003@gmail.com">
+              Email
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="www.linkedin.com/in/daniel-harris-jordan-296560265">
+              Linkedin
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://github.com/Danieljj1">
+              Github
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="container">
+        <p class="work-label reveal">Selected Work</p>
+
+        <div class="work-list">
+          <div class="work-item reveal">
+            <div class="work-thumb" style="background: none; overflow: hidden">
+              <img
+                src="playwright-project-thumb.png"
+                alt="Playwright Checkout Test Suite showing 18 passing tests across 3 browsers"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="work-detail">
+              <p class="work-year">2025</p>
+              <h3 class="work-title">Playwright Checkout Test Suite</h3>
+              <p class="work-desc">
+                End-to-end test automation suite for an e-commerce checkout flow
+                built with Playwright and TypeScript. Covers login, product
+                browsing, cart management, and a full purchase flow across
+                Chromium, Firefox, and WebKit using Page Object Model, custom
+                fixtures, and CI/CD via GitHub Actions.
+              </p>
+              <div class="work-tags">
+                <span class="work-tag">#Playwright</span>
+                <span class="work-tag">#TypeScript</span>
+                <span class="work-tag">#E2E Testing</span>
+                <span class="work-tag">#Page Object Model</span>
+                <span class="work-tag">#GitHub Actions</span>
+              </div>
+              <a
+                href="https://github.com/Danieljj1/Playwright-suite"
+                class="work-link"
+              >
+                View project
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="work-item reveal">
+            <div class="work-thumb" style="background: none; overflow: hidden">
+              <img
+                src="locust-project-thumb.png"
+                alt="Locust Load Test Dashboard showing requests per second and response time charts"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="work-detail">
+              <p class="work-year">2025</p>
+              <h3 class="work-title">Locust Load Test Dashboard</h3>
+              <p class="work-desc">
+                Performance testing tool that runs load tests against a REST API
+                using Locust, captures time-series data, and visualizes results
+                through an interactive Streamlit dashboard. Supports uploading
+                multiple test runs for side-by-side comparison of requests per
+                second and response times across different user loads.
+              </p>
+              <div class="work-tags">
+                <span class="work-tag">#Locust</span>
+                <span class="work-tag">#Python</span>
+                <span class="work-tag">#Streamlit</span>
+                <span class="work-tag">#Performance Testing</span>
+                <span class="work-tag">#Load Testing</span>
+              </div>
+              <a
+                href="https://github.com/Danieljj1/Locust_Load_Test"
+                class="work-link"
+              >
+                View project
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="work-item reveal">
+            <div class="work-thumb" style="background: none; overflow: hidden">
+              <img
+                src="bug-report-thumb.jpeg"
+                alt="Manual QA bug report portfolio showing structured bug documentation across OrangeHRM and SauceDemo"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="work-detail">
+              <p class="work-year">2026</p>
+              <h3 class="work-title">Manual QA Bug Report Portfolio</h3>
+              <p class="work-desc">
+                A structured collection of 10 bug reports documenting real
+                defects found across two live demo applications. Covers
+                functional, validation, and UI issues across multiple modules
+                with detailed reproduction steps, severity classification, and
+                annotated screenshots.
+              </p>
+              <div class="work-tags">
+                <span class="work-tag">#Manual Testing</span>
+                <span class="work-tag">#Bug Reporting</span>
+                <span class="work-tag">#Exploratory Testing</span>
+                <span class="work-tag">#OrangeHRM</span>
+                <span class="work-tag">#SauceDemo</span>
+              </div>
+              <a
+                href="https://github.com/Danieljj1/Bug_Reports"
+                class="work-link"
+                target="_blank"
+              >
+                View project
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="work-item reveal">
+            <div class="work-thumb" style="background: none; overflow: hidden">
+              <img
+                src="api-tests-thumb.jpeg"
+                alt="Playwright API test suite showing 7 passing tests across GET, POST, PUT, DELETE and negative cases"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="work-detail">
+              <p class="work-year">2026</p>
+              <h3 class="work-title">Playwright API Test Suite</h3>
+              <p class="work-desc">
+                API test suite built with Playwright's request context targeting
+                the JSONPlaceholder REST API. Covers all core HTTP methods,
+                response body and schema validation, and negative testing for
+                invalid resources and endpoints.
+              </p>
+              <div class="work-tags">
+                <span class="work-tag">#Playwright</span>
+                <span class="work-tag">#TypeScript</span>
+                <span class="work-tag">#API Testing</span>
+                <span class="work-tag">#REST</span>
+                <span class="work-tag">#Negative Testing</span>
+              </div>
+              <a
+                href="https://github.com/Danieljj1/playwright-api-tests"
+                class="work-link"
+                target="_blank"
+              >
+                View project
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-inner reveal">
+          <div class="about-photo">
+            <img
+              src="about-me-photo.JPG"
+              alt="Daniel Harris-Jordan"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: var(--radius);
+              "
+            />
+          </div>
+          <div class="about-body">
+            <h2>
+              New grad from Pennsylvania. I design and develop, but what I've
+              come to enjoy most is the testing side: finding edge cases,
+              writing thorough test cases, and making sure things hold up under
+              real use. If anything displayed cathes your eye, please feel free
+              to reach out!
+            </h2>
+            <div class="about-details">
+              <div class="about-detail-group">
+                <h4>Education</h4>
+                <p>
+                  Bachelor of Science - Applied Computer Science, Point Park
+                  University<br />2025
+                </p>
+              </div>
+              <div class="about-detail-group">
+                <h4>Tools</h4>
+                <p>Playwright, Locust, Python, VS Code, Github</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <h2>Say hello</h2>
+
+          <a href="mailto:danieljjh2003@gmail.com" class="contact-email"
+            >danieljjh2003@gmail.com</a
+          >
+          <div class="contact-elsewhere">
+            <a
+              href="https://www.linkedin.com/in/daniel-harris-jordan-296560265"
+              target="_blank"
+              >LinkedIn</a
+            >
+            <a href="https://github.com/Danieljj1" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Daniel Harris-Jordan</p>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 40);
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const t = document.querySelector(a.getAttribute("href"));
+          if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    </script>
+  </body>
+</html>
